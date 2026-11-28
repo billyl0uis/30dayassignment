@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specimen Wall · 30 days</title>
+<meta name="description" content="Thirty days, thirty things made: every project from the 30-day assignment on one wall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #0B0A09;
+    --panel: #151311;
+    --rule: #2A2620;
+    --chip-line: #3A342C;
+    --cream: #E9E1CF;
+    --muted: #A89F8D;
+    --faint: #A89F8D;
+    /* one colour per material */
+    --glass: #8FD3CF;
+    --metal: #B9BCC2;
+    --bones: #E8DFC8;
+    --paint: #E2583E;
+    --tools: #C9973F;
+    --hands-on: #F08A2C;
+    --life: #E89AB5;
+    --gap: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--page); color: var(--cream);
+    font-family: "Paper Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wall { max-width: 1880px; margin: 0 auto; padding: 40px; display: flex; flex-direction: column; gap: var(--gap); }
+  a { color: inherit; }
+  .label { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+
+  /* ---------- header ---------- */
+  header { background: var(--panel); padding: 44px 48px 40px; display: flex; flex-direction: column; gap: 36px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; flex-wrap: wrap; }
+  .kicker { color: var(--faint); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 18px; }
+  h1 { margin: 0; font-weight: 200; font-size: clamp(64px, 9vw, 136px); line-height: .92; letter-spacing: -.05em; }
+  h1 b { font-weight: 600; color: var(--glass); }
+  .course { width: 340px; max-width: 100%; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 20px; color: var(--muted); padding-bottom: 6px; }
+  .course .label { color: var(--cream); }
+  .course .me { color: var(--cream); }
+
+  .tally { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .tally li { flex: 1; min-width: 0; }
+  .tally a {
+    display: flex; align-items: flex-end; height: 44px; padding: 0 0 4px 5px;
+    background: var(--c); color: var(--panel); font-size: 11px; text-decoration: none;
+    transition: opacity .2s, transform .15s;
+  }
+  .tally a:hover, .tally a:focus-visible { transform: translateY(-3px); }
+  .tally a:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+  .tally li.off a { opacity: .14; }
+
+  .filters { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    font: inherit; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; cursor: pointer;
+    background: transparent; color: var(--cream); border: 1px solid var(--chip-line);
+    transition: border-color .15s, background .15s, color .15s;
+  }
+  .chip i { width: 10px; height: 10px; background: var(--c); }
+  .chip:hover { border-color: var(--c, var(--cream)); }
+  .chip:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+  .chip[aria-pressed="true"] { background: var(--c, var(--cream)); border-color: var(--c, var(--cream)); color: var(--panel); font-weight: 600; }
+  .chip[aria-pressed="true"] i { background: var(--panel); }
+  .legend { color: var(--faint); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* ---------- grid ---------- */
+  .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+  .tile { background: var(--panel); display: flex; flex-direction: column; scroll-margin-top: 24px; }
+  .tile.hero { grid-column: span 2; }
+  .tile[hidden] { display: none; }
+  .tile > a, .tile > div.card { display: flex; flex-direction: column; flex: 1; text-decoration: none; color: inherit; }
+  .tile > a:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+  .media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--panel); }
+  .hero .media { aspect-ratio: 2.7 / 1; }
+  .media img { width: 100%; height: 100%; object-fit: cover; display: block; image-rendering: pixelated; transition: transform .4s ease; }
+  .tile > a:hover .media img { transform: scale(1.04); }
+  .plate {
+    height: 100%; display: flex; align-items: center; justify-content: center;
+    background: repeating-conic-gradient(color-mix(in srgb, var(--c) 16%, transparent) 0 25%, transparent 0 50%) 0 0 / 44px 44px;
+  }
+  .plate span { background: var(--panel); color: var(--c); padding: 4px 20px 0; font-weight: 200; font-size: clamp(90px, 8vw, 150px); line-height: 1; letter-spacing: -.06em; }
+  .body { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 14px; border-top: 3px solid var(--c); flex: 1; }
+  .meta { display: flex; justify-content: space-between; color: var(--c); }
+  .meta .day { font-weight: 600; }
+  .name { margin: 0; font-size: 19px; line-height: 24px; font-weight: 500; letter-spacing: -.01em; }
+  .hero .name { font-size: 26px; line-height: 30px; }
+  .blurb { margin: 0; font-size: 13px; line-height: 18px; color: var(--muted); }
+  .foot { display: flex; justify-content: space-between; gap: 12px; padding: 10px 18px 12px; border-top: 1px solid var(--rule); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  .foot .go { color: var(--cream); white-space: nowrap; }
+  .foot .go.none { color: var(--faint); }
+  .foot .kind { color: var(--faint); text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile > a:hover .go { color: var(--c); }
+
+  /* day 30: this page */
+  .text { display: flex; flex-direction: column; flex: 1; }
+  .tile.closing { grid-column: 1 / -1; }
+  .tile.closing > a, .tile.closing > .card { flex-direction: row; }
+  .closing .media { aspect-ratio: 1014 / 660; width: calc((100% - 4 * var(--gap)) / 5 * 2 + var(--gap)); flex-shrink: 0; }
+  .closing .text { flex: 1; display: flex; flex-direction: column; border-left: 3px solid var(--c); }
+  .closing .body { border-top: 0; padding: 40px 44px 24px; gap: 16px; justify-content: center; }
+  .closing .name { font-size: clamp(40px, 4.4vw, 76px); line-height: 1; font-weight: 300; letter-spacing: -.04em; }
+  .closing .blurb { font-size: 17px; line-height: 26px; max-width: 620px; }
+  .closing .foot { padding: 14px 44px 16px; }
+
+  .empty { grid-column: 1 / -1; padding: 60px 0; text-align: center; color: var(--faint); }
+
+  footer { display: flex; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; padding: 22px 4px 4px; color: var(--faint); }
+  footer div { display: flex; gap: 28px; flex-wrap: wrap; }
+  footer .hi { color: var(--cream); }
+  footer .acc { color: var(--glass); }
+
+  /* filtered view: heroes fall back to single tiles so nothing leaves gaps */
+  .grid.filtered .tile.hero { grid-column: span 1; }
+  .grid.filtered .hero .media { aspect-ratio: 4 / 3; }
+
+  /* ---------- smaller screens ---------- */
+  @media (max-width: 1400px) {
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    /* below 5 columns the double-width tiles would leave holes, so they become single tiles and the order stays chronological */
+    .tile.hero { grid-column: span 1; }
+    .hero .media { aspect-ratio: 4 / 3; }
+    .hero .name { font-size: 19px; line-height: 24px; }
+  }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .closing .media { width: 40%; } }
+  @media (max-width: 780px) {
+    .wall { padding: 16px; }
+    header { padding: 28px 20px 24px; gap: 26px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tally { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
+    .tally a { height: 30px; align-items: center; justify-content: center; padding: 0; font-size: 11px; }
+    .tile.closing > a, .tile.closing > .card { flex-direction: column; }
+    .closing .media { width: 100%; }
+    .closing .text { border-left: 0; border-top: 3px solid var(--c); }
+    .closing .body { padding: 20px 18px; }
+    .closing .name { font-size: 40px; }
+    .closing .foot { padding: 10px 18px 12px; }
+    .legend { display: none; }
+  }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .tile.hero { grid-column: span 1; }
+    .hero .media { aspect-ratio: 4 / 3; }
+  }
+</style>
+</head>
+<body>
+<div class="wall">
+  <header>
+    <div class="top">
+      <div>
+        <p class="kicker">a month of making, one thing a day</p>
+        <h1>30 days<br><b>30</b> made</h1>
+      </div>
+      <div class="course">
+        <span class="label">Interactive Design Concepts</span>
+        <span>prof. Ricky Yurewitch</span>
+        <span>Oct 17 – Nov 27 2026</span>
+        <span class="me">Bailey Wheeler</span>
+      </div>
+    </div>
+    <ol class="tally" id="tally" aria-label="Jump to a day"></ol>
+    <div class="filters">
+      <div class="chips" id="chips" role="group" aria-label="Filter by material"></div>
+      <span class="legend">▶ play = live in the browser · ↗ open = file or folder</span>
+    </div>
+  </header>
+
+  <main>
+    <ol class="grid" id="grid"></ol>
+  </main>
+
+  <footer class="label">
+    <div><span>by</span><span class="hi">bailey wheeler</span><span>for the love of glass</span></div>
+    <div><a href="../">all projects, as a list</a><span>fall 2026</span><span class="acc">30 / 30</span></div>
+  </footer>
+</div>
+
+<script>
+  // Generated from presentation/days.json, plus a short line and a label written for the wall.
+  const DAYS = [
+   {
+    "day": 1,
+    "name": "Tuxedo Tail",
+    "category": "life",
+    "link": "https://billyl0uis.github.io/30dayassignment/tuxedo-tail/",
+    "tile": true,
+    "blurb": "A 3D browser toy.",
+    "short": "A 3D browser toy.",
+    "label": "3d toy",
+    "hero": true
+   },
+   {
+    "day": 2,
+    "name": "InstaFace",
+    "category": "tools",
+    "link": "https://billyl0uis.github.io/30dayassignment/instaface/",
+    "tile": true,
+    "blurb": "A practice social feed for older people: Instagram-style stories and photos combined with a Facebook-style timeline, with big text and big buttons.",
+    "short": "Big-text social feed for older people.",
+    "label": "social app"
+   },
+   {
+    "day": 3,
+    "name": "Silverbench",
+    "category": "metal",
+    "link": "https://billyl0uis.github.io/30dayassignment/silverbench/",
+    "tile": true,
+    "blurb": "A jeweller's bench simulator for sterling silver.",
+    "short": "A jeweller's bench for sterling silver.",
+    "label": "silversmith sim"
+   },
+   {
+    "day": 4,
+    "name": "Foldline",
+    "category": "metal",
+    "link": "https://billyl0uis.github.io/30dayassignment/foldline/",
+    "tile": true,
+    "blurb": "A fold-forming simulator and design bench, inspired by Greg Greenwood's fold-formed metalwork (the technique was developed by Charles Lewton-Brain).",
+    "short": "Fold-formed metal, simulated.",
+    "label": "fold-forming sim"
+   },
+   {
+    "day": 5,
+    "name": "Goblet Works",
+    "category": "glass",
+    "link": "https://billyl0uis.github.io/30dayassignment/goblet-works/",
+    "tile": true,
+    "blurb": "A 3D glassblowing sandbox for goblets: gather, blow a bubble, pinch a jack line, pull a stem from a hot bit, paddle a foot, transfer to the punty, open the rim and anneal.",
+    "short": "Blow a goblet, from gather to anneal.",
+    "label": "glassblowing sandbox",
+    "hero": true
+   },
+   {
+    "day": 6,
+    "name": "Clean Bones",
+    "category": "bones",
+    "link": "https://billyl0uis.github.io/30dayassignment/clean-bones/",
+    "tile": true,
+    "blurb": "A quiet, slightly gross osteology prep game.",
+    "short": "Quiet, slightly gross osteology prep.",
+    "label": "osteology game"
+   },
+   {
+    "day": 7,
+    "name": "Carcass",
+    "category": "bones",
+    "link": "https://billyl0uis.github.io/30dayassignment/carcass/",
+    "tile": true,
+    "blurb": "A natural-history prep simulator that starts where real preparation starts: a whole raccoon.",
+    "short": "Specimen prep, starting with a raccoon.",
+    "label": "specimen prep sim"
+   },
+   {
+    "day": 8,
+    "name": "Vitrigraph Lab",
+    "category": "glass",
+    "link": "https://billyl0uis.github.io/30dayassignment/vitrigraph-lab/",
+    "tile": true,
+    "blurb": "A learning game about vitrigraph kiln work, built as a bonus module for my murrini/cane design app *Before The Heat*.",
+    "short": "Vitrigraph kiln work, as a game.",
+    "label": "cane learning game"
+   },
+   {
+    "day": 9,
+    "name": "Glass Mash",
+    "category": "glass",
+    "link": "https://billyl0uis.github.io/30dayassignment/glass-mash/play/",
+    "tile": true,
+    "blurb": "A sketchbook for glass forms: draw a shape flat and it inflates into a 3D glass object.",
+    "short": "Draw it flat; it inflates into glass.",
+    "label": "3d glass sketchbook"
+   },
+   {
+    "day": 10,
+    "name": "Glass Blocks",
+    "category": "glass",
+    "link": "https://billyl0uis.github.io/30dayassignment/glass-blocks/play/",
+    "tile": true,
+    "blurb": "Build glass objects from shape presets that stack on a centre axis the way a piece goes together at the bench (foot → stem → bubble → neck → lip), stretch, squash and taper them, and see them rendered as glass.",
+    "short": "Stack glass parts, foot to lip.",
+    "label": "glass form builder"
+   },
+   {
+    "day": 11,
+    "name": "Glass CAD",
+    "category": "glass",
+    "link": "https://billyl0uis.github.io/30dayassignment/glass-cad/play/",
+    "tile": true,
+    "blurb": "Part CAD, part playground for glass: size parts exactly in inches or centimetres, stack and array them, cut, melt, shell and deform them, see them as glass, and print a measured shop sheet.",
+    "short": "Measured CAD for glass + shop sheet.",
+    "label": "parametric cad",
+    "hero": true
+   },
+   {
+    "day": 12,
+    "name": "Jackline",
+    "category": "glass",
+    "link": "https://billyl0uis.github.io/30dayassignment/jackline/play/",
+    "tile": true,
+    "blurb": "Draw half the profile of a vessel and it spins into a hollow 3D glass piece (named after jacks, the tool that shapes a vessel's profile).",
+    "short": "Half a profile spins into a vessel.",
+    "label": "vessel profiler"
+   },
+   {
+    "day": 13,
+    "name": "Glass Finder",
+    "category": "glass",
+    "link": "https://claude.ai/artifact/Wo8QjNoi2NP9DwsyZznYQQ?sk=XlOZnQC4Rpv0byH5ArMCqg",
+    "tile": true,
+    "blurb": "A search for used glassblowing equipment.",
+    "short": "A search for used glass equipment.",
+    "label": "equipment search"
+   },
+   {
+    "day": 14,
+    "name": "Flacon",
+    "category": "glass",
+    "link": "https://billyl0uis.github.io/30dayassignment/flacon/play/",
+    "tile": true,
+    "blurb": "A planning tool for hand-blown perfume bottles: draw the body, size the neck from a ground stopper, cork or bought hardware, check capacity in ml with a fill line, resize to a target capacity, and flag a heavy base or thin neck.",
+    "short": "Perfume bottles, sized to the ml.",
+    "label": "bottle planner"
+   },
+   {
+    "day": 15,
+    "name": "Pulled Pony",
+    "category": "glass",
+    "link": "https://billyl0uis.github.io/30dayassignment/pony/",
+    "tile": true,
+    "blurb": "A one-page hot-glass toy: pull legs, neck, head and tail from a gather on the punty before it cools, reheat in the glory hole, and anneal the finished pony to a PNG.",
+    "short": "Pull a glass pony before it cools.",
+    "label": "hot-glass toy",
+    "hero": true
+   },
+   {
+    "day": 16,
+    "name": "Paint Mixer",
+    "category": "paint",
+    "link": "https://billyl0uis.github.io/30dayassignment/paint-mixer/",
+    "tile": true,
+    "blurb": "Tells a painter how to mix a target colour using only the opaque paints they own (oil, acrylic, gouache).",
+    "short": "Mix a target colour from your paints.",
+    "label": "colour-mixing app"
+   },
+   {
+    "day": 17,
+    "name": "Hot Shop Atlas",
+    "category": "glass",
+    "link": "https://billyl0uis.github.io/30dayassignment/hot-shop-atlas/",
+    "tile": true,
+    "blurb": "A free map and directory of US glass studios — hot shops first, plus flameworking, kiln and neon — drawn as a glass colour-bar chart where every studio is a numbered swatch (e.g.",
+    "short": "US glass studios as a colour-bar map.",
+    "label": "studio map",
+    "hero": true
+   },
+   {
+    "day": 18,
+    "name": "Armature",
+    "category": "glass",
+    "link": "https://billyl0uis.github.io/30dayassignment/armature/play/",
+    "tile": true,
+    "blurb": "Build a sculpture from a metal frame (rods, bends, panels, cages) and glass parts (hung on clips, bolts and wire wraps, or blown into a wire cage), then check whether it would hold together.",
+    "short": "Metal frames that hold glass parts.",
+    "label": "sculpture builder"
+   },
+   {
+    "day": 19,
+    "name": "Assembly",
+    "category": "glass",
+    "link": "https://billyl0uis.github.io/30dayassignment/assembly/play/",
+    "tile": true,
+    "blurb": "Make a set of glass parts (blown forms from Jackline profiles, solid shapes, cane rods), arrange them into one group sculpture in 3D, and check weight, footprint, contacts, tipping, sliding, hanging points and annealer fit.",
+    "short": "Group sculpture: weight, tipping, fit.",
+    "label": "sculpture planner"
+   },
+   {
+    "day": 20,
+    "name": "Mass",
+    "category": "glass",
+    "link": "https://billyl0uis.github.io/30dayassignment/mass/",
+    "tile": true,
+    "blurb": "A solid hot-glass sculpting simulator.",
+    "short": "A solid hot-glass sculpting sim.",
+    "label": "solid glass sim"
+   },
+   {
+    "day": 21,
+    "name": "Bits",
+    "category": "glass",
+    "link": "https://billyl0uis.github.io/30dayassignment/bits/play/",
+    "tile": true,
+    "blurb": "Plan the hot-applied elements on a blown vessel before going to the bench — prunts, raspberry prunts, lily pads, threading, coils, applied feet, wings, handles and pulled lips — and see what each does to the weight, balance and tipping, empty or full of water.",
+    "short": "Prunts, wings, coils: plan the bits.",
+    "label": "decoration planner"
+   },
+   {
+    "day": 22,
+    "name": "Cricket's Skull",
+    "category": "bones",
+    "link": null,
+    "tile": true,
+    "blurb": "Turning a scan of our family cat Cricket's head into a 3D-printable model of the skull.",
+    "short": "A scan of Cricket, printed as a skull.",
+    "label": "scan to print",
+    "hero": true
+   },
+   {
+    "day": 23,
+    "name": "Pulled Plain Cane",
+    "category": "hands-on",
+    "link": null,
+    "tile": true,
+    "blurb": "Pulling plain (single-colour) cane at the furnace to stock up for later designs.",
+    "short": "Plain cane, pulled at the furnace.",
+    "label": "at the furnace"
+   },
+   {
+    "day": 24,
+    "name": "Claude Connectors Request",
+    "category": "tools",
+    "link": null,
+    "tile": false,
+    "blurb": "Asking Ricky about getting connectors for Claude, so the tools I build with could reach the other apps and services I use for school.",
+    "short": "Asking for connectors for Claude.",
+    "label": "tool access"
+   },
+   {
+    "day": 25,
+    "name": "Glass Sketchbook",
+    "category": "glass",
+    "link": "https://billyl0uis.github.io/glass-sketchbook/",
+    "tile": true,
+    "blurb": "A 3D sketchbook for planning furnace-blown glass.",
+    "short": "A 3D sketchbook for blown glass.",
+    "label": "blown-glass planner"
+   },
+   {
+    "day": 26,
+    "name": "French Curves",
+    "category": "hands-on",
+    "link": null,
+    "tile": false,
+    "blurb": "3D printing a set of French curves, the drafting templates used to draw smooth curves by hand.",
+    "short": "3D-printed French curves.",
+    "label": "3d-printed tools"
+   },
+   {
+    "day": 27,
+    "name": "Scholarship Application",
+    "category": "life",
+    "link": null,
+    "tile": false,
+    "blurb": "Writing and submitting a scholarship application.",
+    "short": "Writing a scholarship application.",
+    "label": "application"
+   },
+   {
+    "day": 28,
+    "name": "Tab Shelf",
+    "category": "tools",
+    "link": "https://billyl0uis.github.io/30dayassignment/tab-shelf/",
+    "tile": true,
+    "blurb": "Save every Chrome tab in one click so quitting or restarting Chrome never loses them.",
+    "short": "Save every Chrome tab in one click.",
+    "label": "chrome extension"
+   },
+   {
+    "day": 29,
+    "name": "Cat video tests",
+    "category": "life",
+    "link": "https://drive.google.com/drive/folders/1PAls5mAbVUUzq2ZGoyNYmyooQQN7RP7G?usp=drive_link",
+    "tile": false,
+    "blurb": "Two short test videos of a cat made with AI video generation: \"HFboomwalk\" and a house cat as an elite special-forces operative.",
+    "short": "Two AI cat test videos.",
+    "label": "ai video"
+   },
+   {
+    "day": 30,
+    "name": "Specimen Wall",
+    "category": "tools",
+    "link": null,
+    "tile": true,
+    "blurb": "Laying the whole month out as one display: every day re-shot, dithered in its material's colour and pinned to a single specimen wall in Paper.",
+    "short": "Laying the whole month out as one display: every day re-shot, dithered in its material's colour and pinned to this wall.",
+    "label": "project display",
+    "closing": true
+   }
+  ];
+
+  const CATS = ['glass', 'metal', 'bones', 'paint', 'tools', 'hands-on', 'life'];
+  const pad = n => String(n).padStart(2, '0');
+  const color = cat => `var(--${cat})`;
+
+  // ----- tally strip -----
+  const tally = document.getElementById('tally');
+  for (const d of DAYS) {
+    const li = document.createElement('li');
+    li.dataset.cat = d.category;
+    li.innerHTML = `<a href="#day-${pad(d.day)}"></a>`;
+    const a = li.firstChild;
+    a.style.setProperty('--c', color(d.category));
+    a.textContent = pad(d.day);
+    a.title = `Day ${d.day} · ${d.name}`;
+    tally.append(li);
+  }
+
+  // ----- tiles -----
+  const grid = document.getElementById('grid');
+  for (const d of DAYS) {
+    const li = document.createElement('li');
+    li.className = 'tile' + (d.hero ? ' hero' : '') + (d.closing ? ' closing' : '');
+    li.id = `day-${pad(d.day)}`;
+    li.dataset.cat = d.category;
+    li.style.setProperty('--c', color(d.category));
+
+    const live = d.link && /github\.io/.test(d.link);
+    const go = !d.link ? '· in the doc' : live ? '▶ play' : '↗ open';
+    const wrap = document.createElement(d.link ? 'a' : 'div');
+    if (d.link) { wrap.href = d.link; wrap.target = '_blank'; wrap.rel = 'noopener'; }
+    else wrap.className = 'card';
+    if (d.closing) { wrap.href = '#'; wrap.removeAttribute('target'); }
+
+    const media = d.tile
+      ? `<div class="media"><img alt="" loading="lazy" width="${d.closing ? 1014 : d.hero ? 1215 : 600}" height="${d.closing ? 660 : 450}"></div>`
+      : `<div class="media"><div class="plate"><span>${pad(d.day)}</span></div></div>`;
+    wrap.innerHTML = `${media}
+      <div class="text">
+        <div class="body">
+          <div class="meta label"><span class="day">day ${pad(d.day)}</span><span>${d.category}</span></div>
+          <h2 class="name"></h2>
+          <p class="blurb"></p>
+        </div>
+        <div class="foot"><span class="go${d.link || d.closing ? '' : ' none'}">${d.closing ? '● you are here' : go}</span><span class="kind"></span></div>
+      </div>`;
+    if (d.tile) wrap.querySelector('img').src = `tiles/${pad(d.day)}.png`;
+    wrap.querySelector('.name').textContent = d.name;
+    wrap.querySelector('.blurb').textContent = d.short;
+    wrap.querySelector('.kind').textContent = d.label;
+    wrap.title = d.blurb;
+    if (d.closing) wrap.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); });
+    li.append(wrap);
+    grid.append(li);
+  }
+
+  // ----- filter chips -----
+  const chips = document.getElementById('chips');
+  const counts = Object.fromEntries(CATS.map(c => [c, DAYS.filter(d => d.category === c).length]));
+  const makeChip = (cat, text) => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.type = 'button';
+    b.dataset.cat = cat;
+    b.setAttribute('aria-pressed', 'false');
+    if (cat !== 'all') { b.style.setProperty('--c', color(cat)); b.innerHTML = '<i></i>'; }
+    b.append(text);
+    b.addEventListener('click', () => setFilter(cat));
+    chips.append(b);
+  };
+  makeChip('all', `all ${DAYS.length}`);
+  CATS.forEach(c => makeChip(c, `${c} ${counts[c]}`));
+
+  function setFilter(cat) {
+    if (!['all', ...CATS].includes(cat)) cat = 'all';
+    for (const b of chips.children) b.setAttribute('aria-pressed', String(b.dataset.cat === cat));
+    for (const t of grid.children) t.hidden = cat !== 'all' && t.dataset.cat !== cat;
+    for (const t of tally.children) t.classList.toggle('off', cat !== 'all' && t.dataset.cat !== cat);
+    grid.classList.toggle('filtered', cat !== 'all');
+    const url = new URL(location);
+    if (cat === 'all') url.searchParams.delete('only'); else url.searchParams.set('only', cat);
+    history.replaceState(null, '', url);
+  }
+  // A tally click on a hidden day clears the filter first, so the jump lands.
+  tally.addEventListener('click', e => {
+    const li = e.target.closest('li');
+    if (li && li.classList.contains('off')) setFilter('all');
+  });
+  setFilter(new URLSearchParams(location.search).get('only') || 'all');
+</script>
+</body>
+</html>

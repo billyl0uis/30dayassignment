@@ -1,0 +1,302 @@
+[
+  {
+    "day": 1,
+    "name": "Tuxedo Tail",
+    "kind": "3D toy",
+    "category": "life",
+    "date": "Oct 17",
+    "link": "https://billyl0uis.github.io/30dayassignment/tuxedo-tail/",
+    "blurb": "A 3D browser toy.",
+    "tile": "tiles/01.png"
+  },
+  {
+    "day": 2,
+    "name": "InstaFace",
+    "kind": "Social app (accessibility)",
+    "category": "tools",
+    "date": "Oct 21",
+    "link": "https://billyl0uis.github.io/30dayassignment/instaface/",
+    "blurb": "A practice social feed for older people: Instagram-style stories and photos combined with a Facebook-style timeline, with big text and big buttons.",
+    "tile": "tiles/02.png"
+  },
+  {
+    "day": 3,
+    "name": "Silverbench",
+    "kind": "Silversmithing simulator",
+    "category": "metal",
+    "date": "Oct 22",
+    "link": "https://billyl0uis.github.io/30dayassignment/silverbench/",
+    "blurb": "A jeweller's bench simulator for sterling silver.",
+    "tile": "tiles/03.png"
+  },
+  {
+    "day": 4,
+    "name": "Foldline",
+    "kind": "Metal fold-forming simulator",
+    "category": "metal",
+    "date": "Oct 23",
+    "link": "https://billyl0uis.github.io/30dayassignment/foldline/",
+    "blurb": "A fold-forming simulator and design bench, inspired by Greg Greenwood's fold-formed metalwork (the technique was developed by Charles Lewton-Brain).",
+    "tile": "tiles/04.png"
+  },
+  {
+    "day": 5,
+    "name": "Goblet Works",
+    "kind": "3D glassblowing sandbox",
+    "category": "glass",
+    "date": "Oct 24",
+    "link": "https://billyl0uis.github.io/30dayassignment/goblet-works/",
+    "blurb": "A 3D glassblowing sandbox for goblets: gather, blow a bubble, pinch a jack line, pull a stem from a hot bit, paddle a foot, transfer to the punty, open the rim and anneal.",
+    "tile": "tiles/05.png"
+  },
+  {
+    "day": 6,
+    "name": "Clean Bones",
+    "kind": "Osteology prep game",
+    "category": "bones",
+    "date": "Oct 25",
+    "link": "https://billyl0uis.github.io/30dayassignment/clean-bones/",
+    "blurb": "A quiet, slightly gross osteology prep game.",
+    "tile": "tiles/06.png"
+  },
+  {
+    "day": 7,
+    "name": "Carcass",
+    "kind": "Specimen prep simulator",
+    "category": "bones",
+    "date": "Oct 26",
+    "link": "https://billyl0uis.github.io/30dayassignment/carcass/",
+    "blurb": "A natural-history prep simulator that starts where real preparation starts: a whole raccoon.",
+    "tile": "tiles/07.png"
+  },
+  {
+    "day": 8,
+    "name": "Vitrigraph Lab",
+    "kind": "Glass cane learning game",
+    "category": "glass",
+    "date": "Oct 27",
+    "link": "https://billyl0uis.github.io/30dayassignment/vitrigraph-lab/",
+    "blurb": "A learning game about vitrigraph kiln work, built as a bonus module for my murrini/cane design app *Before The Heat*.",
+    "tile": "tiles/08.png"
+  },
+  {
+    "day": 9,
+    "name": "Glass Mash",
+    "kind": "3D glass sketchbook",
+    "category": "glass",
+    "date": "Oct 28",
+    "link": "https://billyl0uis.github.io/30dayassignment/glass-mash/play/",
+    "blurb": "A sketchbook for glass forms: draw a shape flat and it inflates into a 3D glass object.",
+    "tile": "tiles/09.png"
+  },
+  {
+    "day": 10,
+    "name": "Glass Blocks",
+    "kind": "3D glass form builder",
+    "category": "glass",
+    "date": "Oct 29",
+    "link": "https://billyl0uis.github.io/30dayassignment/glass-blocks/play/",
+    "blurb": "Build glass objects from shape presets that stack on a centre axis the way a piece goes together at the bench (foot → stem → bubble → neck → lip), stretch, squash and taper them, and see them rendered as glass.",
+    "tile": "tiles/10.png"
+  },
+  {
+    "day": 11,
+    "name": "Glass CAD",
+    "kind": "Parametric CAD for glass",
+    "category": "glass",
+    "date": null,
+    "link": "https://billyl0uis.github.io/30dayassignment/glass-cad/play/",
+    "blurb": "Part CAD, part playground for glass: size parts exactly in inches or centimetres, stack and array them, cut, melt, shell and deform them, see them as glass, and print a measured shop sheet.",
+    "tile": "tiles/11.png"
+  },
+  {
+    "day": 12,
+    "name": "Jackline",
+    "kind": "Vessel profile designer",
+    "category": "glass",
+    "date": null,
+    "link": "https://billyl0uis.github.io/30dayassignment/jackline/play/",
+    "blurb": "Draw half the profile of a vessel and it spins into a hollow 3D glass piece (named after jacks, the tool that shapes a vessel's profile).",
+    "tile": "tiles/12.png"
+  },
+  {
+    "day": 13,
+    "name": "Glass Finder",
+    "kind": "Used equipment search",
+    "category": "glass",
+    "date": null,
+    "link": "https://claude.ai/artifact/Wo8QjNoi2NP9DwsyZznYQQ?sk=XlOZnQC4Rpv0byH5ArMCqg",
+    "blurb": "A search for used glassblowing equipment.",
+    "tile": "tiles/13.png"
+  },
+  {
+    "day": 14,
+    "name": "Flacon",
+    "kind": "Perfume bottle planner",
+    "category": "glass",
+    "date": null,
+    "link": "https://billyl0uis.github.io/30dayassignment/flacon/play/",
+    "blurb": "A planning tool for hand-blown perfume bottles: draw the body, size the neck from a ground stopper, cork or bought hardware, check capacity in ml with a fill line, resize to a target capacity, and flag a heavy base or thin neck.",
+    "tile": "tiles/14.png"
+  },
+  {
+    "day": 15,
+    "name": "Pulled Pony",
+    "kind": "Hot-glass sculpting toy",
+    "category": "glass",
+    "date": null,
+    "link": "https://billyl0uis.github.io/30dayassignment/pony/",
+    "blurb": "A one-page hot-glass toy: pull legs, neck, head and tail from a gather on the punty before it cools, reheat in the glory hole, and anneal the finished pony to a PNG.",
+    "tile": "tiles/15.png"
+  },
+  {
+    "day": 16,
+    "name": "Paint Mixer",
+    "kind": "Paint colour-mixing app",
+    "category": "paint",
+    "date": "Nov 4",
+    "link": "https://billyl0uis.github.io/30dayassignment/paint-mixer/",
+    "blurb": "Tells a painter how to mix a target colour using only the opaque paints they own (oil, acrylic, gouache).",
+    "tile": "tiles/16.png"
+  },
+  {
+    "day": 17,
+    "name": "Hot Shop Atlas",
+    "kind": "Map of US glass studios",
+    "category": "glass",
+    "date": "Nov 5",
+    "link": "https://billyl0uis.github.io/30dayassignment/hot-shop-atlas/",
+    "blurb": "A free map and directory of US glass studios — hot shops first, plus flameworking, kiln and neon — drawn as a glass colour-bar chart where every studio is a numbered swatch (e.g.",
+    "tile": "tiles/17.png"
+  },
+  {
+    "day": 18,
+    "name": "Armature",
+    "kind": "Metal + glass sculpture builder",
+    "category": "glass",
+    "date": null,
+    "link": "https://billyl0uis.github.io/30dayassignment/armature/play/",
+    "blurb": "Build a sculpture from a metal frame (rods, bends, panels, cages) and glass parts (hung on clips, bolts and wire wraps, or blown into a wire cage), then check whether it would hold together.",
+    "tile": "tiles/18.png"
+  },
+  {
+    "day": 19,
+    "name": "Assembly",
+    "kind": "Multi-part glass sculpture planner",
+    "category": "glass",
+    "date": null,
+    "link": "https://billyl0uis.github.io/30dayassignment/assembly/play/",
+    "blurb": "Make a set of glass parts (blown forms from Jackline profiles, solid shapes, cane rods), arrange them into one group sculpture in 3D, and check weight, footprint, contacts, tipping, sliding, hanging points and annealer fit.",
+    "tile": "tiles/19.png"
+  },
+  {
+    "day": 20,
+    "name": "Mass",
+    "kind": "Solid hot-glass sculpting",
+    "category": "glass",
+    "date": null,
+    "link": "https://billyl0uis.github.io/30dayassignment/mass/",
+    "blurb": "A solid hot-glass sculpting simulator.",
+    "tile": "tiles/20.png"
+  },
+  {
+    "day": 21,
+    "name": "Bits",
+    "kind": "Hot-applied decoration planner",
+    "category": "glass",
+    "date": null,
+    "link": "https://billyl0uis.github.io/30dayassignment/bits/play/",
+    "blurb": "Plan the hot-applied elements on a blown vessel before going to the bench — prunts, raspberry prunts, lily pads, threading, coils, applied feet, wings, handles and pulled lips — and see what each does to the weight, balance and tipping, empty or full of water.",
+    "tile": "tiles/21.png"
+  },
+  {
+    "day": 22,
+    "name": "Cricket's Skull",
+    "kind": "3D-printable skull from a scan",
+    "category": "bones",
+    "date": "Nov 6",
+    "link": null,
+    "blurb": "Turning a scan of our family cat Cricket's head into a 3D-printable model of the skull.",
+    "tile": "tiles/22.png"
+  },
+  {
+    "day": 23,
+    "name": "Pulled Plain Cane",
+    "kind": "Hot glass at the furnace",
+    "category": "hands-on",
+    "date": null,
+    "link": null,
+    "blurb": "Pulling plain (single-colour) cane at the furnace to stock up for later designs.",
+    "tile": "tiles/23.png"
+  },
+  {
+    "day": 24,
+    "name": "Claude Connectors Request",
+    "kind": "Tool access",
+    "category": "tools",
+    "date": null,
+    "link": null,
+    "blurb": "Asking Ricky about getting connectors for Claude, so the tools I build with could reach the other apps and services I use for school.",
+    "tile": null
+  },
+  {
+    "day": 25,
+    "name": "Glass Sketchbook",
+    "kind": "3D planner for blown glass",
+    "category": "glass",
+    "date": null,
+    "link": "https://billyl0uis.github.io/glass-sketchbook/",
+    "blurb": "A 3D sketchbook for planning furnace-blown glass.",
+    "tile": "tiles/25.png"
+  },
+  {
+    "day": 26,
+    "name": "French Curves",
+    "kind": "3D-printed drafting tools",
+    "category": "hands-on",
+    "date": null,
+    "link": null,
+    "blurb": "3D printing a set of French curves, the drafting templates used to draw smooth curves by hand.",
+    "tile": null
+  },
+  {
+    "day": 27,
+    "name": "Scholarship Application",
+    "kind": "Application",
+    "category": "life",
+    "date": null,
+    "link": null,
+    "blurb": "Writing and submitting a scholarship application.",
+    "tile": null
+  },
+  {
+    "day": 28,
+    "name": "Tab Shelf",
+    "kind": "Chrome tab saver + extension",
+    "category": "tools",
+    "date": null,
+    "link": "https://billyl0uis.github.io/30dayassignment/tab-shelf/",
+    "blurb": "Save every Chrome tab in one click so quitting or restarting Chrome never loses them.",
+    "tile": "tiles/28.png"
+  },
+  {
+    "day": 29,
+    "name": "Cat video tests",
+    "kind": "AI video (Higgsfield)",
+    "category": "life",
+    "date": null,
+    "link": "https://drive.google.com/drive/folders/1PAls5mAbVUUzq2ZGoyNYmyooQQN7RP7G?usp=drive_link",
+    "blurb": "Two short test videos of a cat made with AI video generation: \"HFboomwalk\" and a house cat as an elite special-forces operative.",
+    "tile": null
+  },
+  {
+    "day": 30,
+    "name": "Specimen Wall",
+    "kind": "Project display (Paper)",
+    "category": "tools",
+    "date": "Nov 27",
+    "link": null,
+    "blurb": "Laying the whole month out as one display: every day re-shot, dithered in its material's colour and pinned to a single specimen wall in Paper.",
+    "tile": null
+  }
+]
