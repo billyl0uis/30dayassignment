@@ -2,6 +2,8 @@
 
 Projects made for the 30-day assignment, one folder each. The home page links to all of them: https://billyl0uis.github.io/30dayassignment/
 
+All thirty days are also laid out on one page, the specimen wall: https://billyl0uis.github.io/30dayassignment/specimen-wall/
+
 | Project | What it is |
 |---|---|
 | [Tuxedo Tail](tuxedo-tail/) | A 3D browser toy: stroke a tuxedo cat from head to tail tip and its tail grows a little each time. |
@@ -27,3 +29,4 @@ Projects made for the 30-day assignment, one folder each. The home page links to
 | [Assembly](assembly/) | Make a set of glass parts (blown forms from Jackline profiles, solid shapes, cane rods), arrange them into one group sculpture in 3D, and check weight, footprint, contacts, tipping, sliding, hanging points and annealer fit. Work in progress: coloured light and presets are still to come. [Play it online](https://billyl0uis.github.io/30dayassignment/assembly/play/). |
 | [Mass](mass/) | A solid hot-glass sculpting simulator: shape a gather with pull, pinch, twist and paddle tools, watch transparent colour deepen where the glass is thickest, and check whether the piece could really be made, stood up and annealed. [Play it online](https://billyl0uis.github.io/30dayassignment/mass/). |
 | [Tab Shelf](tab-shelf/) | Save every Chrome tab in one click with a tiny extension, sort tabs onto shelves you name, search, merge duplicates and reopen whole sessions. Your tabs stay in your browser and in .json backups you export, never on GitHub. [Open it](https://billyl0uis.github.io/30dayassignment/tab-shelf/). |
+| [Specimen Wall](specimen-wall/) | Day 30: the whole month on one page. Every day is a tile dithered in the colour of its material, with a tally across the top and filters by material. [Open it](https://billyl0uis.github.io/30dayassignment/specimen-wall/). |
