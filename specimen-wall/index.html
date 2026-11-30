@@ -147,9 +147,19 @@
     .closing .body { padding: 20px 18px; }
     .closing .name { font-size: 40px; }
     .closing .foot { padding: 10px 18px 12px; }
-    .legend { display: none; }
+    .legend { font-size: 11px; letter-spacing: .06em; }
   }
   @media (max-width: 520px) {
+    /* phone header: smaller headline, course on two lines, tighter gaps */
+    header { padding: 22px 16px 20px; gap: 18px; }
+    .top { gap: 14px; }
+    .kicker { margin-bottom: 10px; font-size: 11px; }
+    h1 { font-size: 52px; }
+    .course { flex-direction: row; flex-wrap: wrap; column-gap: 10px; row-gap: 0; padding-bottom: 0; }
+    .course .label { flex-basis: 100%; }
+    .chips { gap: 6px; }
+    .chip { font-size: 11px; letter-spacing: .04em; padding: 6px 9px; gap: 6px; }
+    .chip i { width: 8px; height: 8px; }
     .grid { grid-template-columns: minmax(0, 1fr); }
     .tile.hero { grid-column: span 1; }
     .hero .media { aspect-ratio: 4 / 3; }
@@ -174,7 +184,7 @@
     <ol class="tally" id="tally" aria-label="Jump to a day"></ol>
     <div class="filters">
       <div class="chips" id="chips" role="group" aria-label="Filter by material"></div>
-      <span class="legend">▶ play = live in the browser · ↗ open = file or folder</span>
+      <span class="legend">▶ play = live in the browser · ↗ open = file or folder · in the doc = written up, no link</span>
     </div>
   </header>
 
@@ -361,7 +371,7 @@
     "category": "glass",
     "link": "https://billyl0uis.github.io/30dayassignment/hot-shop-atlas/",
     "tile": true,
-    "blurb": "A free map and directory of US glass studios — hot shops first, plus flameworking, kiln and neon — drawn as a glass colour-bar chart where every studio is a numbered swatch (e.g.",
+    "blurb": "A free map and directory of US glass studios — hot shops first, plus flameworking, kiln and neon — drawn as a glass colour-bar chart where every studio is a numbered swatch and each kind of studio has its own colour.",
     "short": "US glass studios as a colour-bar map.",
     "label": "studio map",
     "hero": true
