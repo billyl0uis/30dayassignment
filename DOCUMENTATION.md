@@ -11,7 +11,7 @@
 
 ## Overview
 
-The 30-day assignment was to make one project a day. This document covers all 30 days, numbered to match my process slides; day 30 is the specimen wall that lays the whole month out on one page. Two more projects made alongside the daily work, Finial and Gaffer Glass, are at the end.
+The 30-day assignment was to make one project a day. This document covers all 30 days, numbered to match my process slides; day 30 is the specimen wall that lays the whole month out on one page. One more project made alongside the daily work, Gaffer Glass, is at the end.
 
 Most of them are browser-based tools and games about making things by hand: glassblowing, silversmithing, metal fold-forming, natural-history specimen prep and painting. The idea running through the set is to model a real craft process closely enough that the software teaches cause and effect (heat, gravity, volume, balance, chemistry) before you try it at the bench, and, in the later projects, to produce printable plans you can actually take into a hot shop. A few days were hands-on or other work instead: pulling cane, 3D printing, preparing a scan for printing, and AI video tests.
 
@@ -51,7 +51,7 @@ The projects build on each other. The early ones (days 1–8) are single self-co
 | 11 | Glass CAD | Parametric CAD for glass | [play](https://billyl0uis.github.io/30dayassignment/glass-cad/play/) |
 | 12 | Jackline | Vessel profile designer | [play](https://billyl0uis.github.io/30dayassignment/jackline/play/) |
 | 13 | Glass Finder | Used equipment search | [open](https://claude.ai/artifact/Wo8QjNoi2NP9DwsyZznYQQ?sk=XlOZnQC4Rpv0byH5ArMCqg) |
-| 14 | Flacon | Perfume bottle planner | [play](https://billyl0uis.github.io/30dayassignment/flacon/play/) |
+| 14 | Finial + Flacon | Lidded jar and perfume bottle planners | [Finial](https://billyl0uis.github.io/30dayassignment/finial/play/) · [Flacon](https://billyl0uis.github.io/30dayassignment/flacon/play/) |
 | 15 | Pulled Pony | Hot-glass sculpting toy | [play](https://billyl0uis.github.io/30dayassignment/pony/) |
 | 16 | Paint Mixer | Paint colour-mixing app | [open](https://billyl0uis.github.io/30dayassignment/paint-mixer/) |
 | 17 | Hot Shop Atlas | Map of US glass studios | [open](https://billyl0uis.github.io/30dayassignment/hot-shop-atlas/) |
@@ -68,7 +68,6 @@ The projects build on each other. The early ones (days 1–8) are single self-co
 | 28 | Tab Shelf | Chrome tab saver + extension | [open](https://billyl0uis.github.io/30dayassignment/tab-shelf/) |
 | 29 | Cat video tests | AI video (Higgsfield) | [watch](https://drive.google.com/drive/folders/1PAls5mAbVUUzq2ZGoyNYmyooQQN7RP7G?usp=drive_link) |
 | 30 | Specimen Wall | Project display (Paper + web page) | [open](https://billyl0uis.github.io/30dayassignment/specimen-wall/) |
-| + | Finial | Lidded jar planner | [play](https://billyl0uis.github.io/30dayassignment/finial/play/) |
 | + | Gaffer Glass | Glassblowing business game | run locally (`npm run dev`) |
 
 ---
@@ -241,15 +240,25 @@ The projects build on each other. The early ones (days 1–8) are single self-co
 
 ---
 
-## Day 14 — Flacon
+## Day 14 — Finial + Flacon
 
-**Live:** https://billyl0uis.github.io/30dayassignment/flacon/play/ · **Folder:** `flacon/` · **Stack:** Vite + React + three.js, shares Finial's core
+Two vessel planners built together on the same day. Finial came first, and Flacon reuses its vessel core.
 
-**What it is.** A planning tool for hand-blown perfume bottles: draw the body, size the neck from a ground stopper, cork or bought hardware, check capacity in ml with a fill line, resize to a target capacity, and flag a heavy base or thin neck.
+**Finial live:** https://billyl0uis.github.io/30dayassignment/finial/play/ · **Folder:** `finial/` · **Stack:** Vite + React + Tailwind + three.js (same stack as Before The Heat)
 
-**Features.** Closure panel with a to-scale stopper drawing and dauber reach; target-capacity solving (scale whole body, width or height while the neck stays sized to its closure); risk checks against limits you set; a views sheet (front, side, top, section) as SVG or PNG.
+**Finial — what it is.** A planning tool for hand-blown lidded jars (a finial is the knob on top of a lid). Draw body and lid profiles, set wall thickness, check lid fit, capacity and weight, and print a one-page shop sheet for the bench.
 
-**Status.** Usable first version for round bodies. Not yet: oval sections, stopper in 3D, decorative zones on screen, file save/open.
+**Finial — features.** Per-point wall thickness with warnings for sudden jumps; three lid fits (flange, gallery, skirt) with the gap you set and where the lid actually rests; colour zones with COE-mismatch warnings; an editable process plan; a printable scaled, dimensioned shop sheet; `.finial.json` files and presets.
+
+**Finial — how it works.** The inside wall is the outside line offset by the local thickness. Volumes and centres of mass use Pappus's theorem; tests check it against a cylinder (exact), a sphere (within 0.01%) and a hollow shell. Anything that should come from a real source (density, COE, lid gap) is an editable value, not a built-in fact. The `src/core/` vessel core is written to be reused, and Flacon does.
+
+**Flacon live:** https://billyl0uis.github.io/30dayassignment/flacon/play/ · **Folder:** `flacon/` · **Stack:** Vite + React + three.js, shares Finial's core
+
+**Flacon — what it is.** A planning tool for hand-blown perfume bottles: draw the body, size the neck from a ground stopper, cork or bought hardware, check capacity in ml with a fill line, resize to a target capacity, and flag a heavy base or thin neck.
+
+**Flacon — features.** Closure panel with a to-scale stopper drawing and dauber reach; target-capacity solving (scale whole body, width or height while the neck stays sized to its closure); risk checks against limits you set; a views sheet (front, side, top, section) as SVG or PNG.
+
+**Flacon — status.** Usable first version for round bodies. Not yet: oval sections, stopper in 3D, decorative zones on screen, file save/open.
 
 ---
 
@@ -436,18 +445,6 @@ The projects build on each other. The early ones (days 1–8) are single self-co
 - Laid out for a projector at full width, and reflows to fewer columns on tablets and phones while keeping the days in order.
 
 **How it works.** The tiles and text come from `presentation/days.json` (one entry per day). Each screenshot was cropped to 4:3 and dithered with an 8×8 ordered (Bayer) pattern in headless Chrome. The layout was designed as a Paper artboard, then checked by two separate design reviews (one of the web page, one of the artboard); fixes from those reviews, such as keeping tiles in order on smaller screens, a shorter phone header and a full legend, were then applied.
-
----
-
-## Additional project — Finial
-
-**Live:** https://billyl0uis.github.io/30dayassignment/finial/play/ · **Folder:** `finial/` · **Stack:** Vite + React + Tailwind + three.js (same stack as Before The Heat)
-
-**What it is.** A planning tool for hand-blown lidded jars (a finial is the knob on top of a lid). Draw body and lid profiles, set wall thickness, check lid fit, capacity and weight, and print a one-page shop sheet for the bench.
-
-**Features.** Per-point wall thickness with warnings for sudden jumps; three lid fits (flange, gallery, skirt) with the gap you set and where the lid actually rests; colour zones with COE-mismatch warnings; an editable process plan; a printable scaled, dimensioned shop sheet; `.finial.json` files and presets.
-
-**How it works.** The inside wall is the outside line offset by the local thickness. Volumes and centres of mass use Pappus's theorem; tests check it against a cylinder (exact), a sphere (within 0.01%) and a hollow shell. Anything that should come from a real source (density, COE, lid gap) is an editable value, not a built-in fact. The `src/core/` vessel core is written to be reused, and Flacon does.
 
 ---
 
